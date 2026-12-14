@@ -11,7 +11,17 @@ const app = express();
 const allowedOrigin = process.env.CLIENT_URL;
 app.use(
   cors({
-    origin: allowedOrigin ? [allowedOrigin, "http://localhost:5173"] : true,
+    origin: function (origin, callback) {
+      // allow requests with no origin (curl, Postman)
+      if (!origin) return callback(null, true);
+      // always allow localhost dev
+      if (origin.startsWith("http://localhost")) return callback(null, true);
+      // allow the production client URL
+      if (allowedOrigin && origin === allowedOrigin) return callback(null, true);
+      // allow any Vercel preview deployment from the same project
+      if (origin.match(/https:\/\/flexistock-product-crud.*\.vercel\.app$/)) return callback(null, true);
+      callback(new Error("Not allowed by CORS"));
+    },
   })
 );
 app.use(express.json());
