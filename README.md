@@ -13,10 +13,12 @@ This submission implements full CRUD for the **`product`** table (major table) w
 
 ## Team
 
-- John Ian B. Dolor
-- Lanz P. Enciso
+| Member | Role |
+|---|---|
+| Lanz P. Enciso | Backend (Express API, database schema, Supabase setup, deployment) |
+| John Ian B. Dolor | Frontend (React components, UI/UX, styling, testing) |
 
-Same group as the Database project. No role split.
+Same group as the Database project.
 
 ## What the App Does
 
@@ -167,10 +169,14 @@ App runs on `http://localhost:5173`.
 
 ## Screenshots
 
-_Add screenshots here before submission:_
-- [ ] Product list (desktop)
-- [ ] Add/Edit form (with a validation error shown)
-- [ ] Mobile view (360px)
+**Product List (desktop)**
+![Product List](docs/screenshots/01-product-list.png)
+
+**Add/Edit Form with validation error**
+![Product Form](docs/screenshots/02-product-form.png)
+
+**Mobile view (360px)**
+![Mobile View](docs/screenshots/03-mobile.png)
 
 ## Individual Reflection (each member submits separately)
 
