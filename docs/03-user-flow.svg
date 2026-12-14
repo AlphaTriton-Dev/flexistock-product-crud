@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 820" font-family="Arial, sans-serif" font-size="11">
+  <rect width="900" height="820" fill="#F8F8F8"/>
+  <text x="450" y="26" font-size="13" font-weight="bold" fill="#222" text-anchor="middle">FlexiStock POS · User Flow: Cashier Processes a Sale</text>
+  <text x="450" y="42" font-size="9" fill="#888" text-anchor="middle">Tables touched: sale · sale_item · payment · stock_movement · customer</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#666"/>
+    </marker>
+    <marker id="e" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#B91C1C"/>
+    </marker>
+  </defs>
+
+  <!-- START -->
+  <ellipse cx="450" cy="68" rx="55" ry="22" fill="#888" stroke="#666"/>
+  <text x="450" y="72" font-size="10" fill="white" text-anchor="middle" font-weight="bold">START</text>
+  <line x1="450" y1="90" x2="450" y2="112" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Step 1: Open login.php -->
+  <rect x="330" y="112" width="240" height="34" fill="#D8D8D8" rx="6" stroke="#aaa"/>
+  <text x="450" y="130" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">Open login.php</text>
+  <text x="450" y="142" font-size="8" fill="#777" text-anchor="middle">staff.username, staff.password_hash</text>
+  <line x1="450" y1="146" x2="450" y2="168" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Decision: credentials valid? -->
+  <polygon points="450,168 560,196 450,224 340,196" fill="#D8D8D8" stroke="#aaa"/>
+  <text x="450" y="196" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">Valid login?</text>
+
+  <!-- Error path: wrong password -->
+  <line x1="560" y1="196" x2="680" y2="196" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#e)"/>
+  <rect x="680" y="180" width="185" height="32" fill="#FEE2E2" rx="6" stroke="#B91C1C"/>
+  <text x="772" y="197" font-size="9" fill="#B91C1C" text-anchor="middle" font-weight="bold">login.php + Error</text>
+  <text x="772" y="208" font-size="8" fill="#B91C1C" text-anchor="middle">"Wrong username or password"</text>
+  <text x="618" y="190" font-size="8" fill="#B91C1C">No</text>
+  <!-- Error loops back -->
+  <path d="M772,212 L772,250 L710,250 L710,168 L565,168" stroke="#B91C1C" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
+
+  <!-- OK path -->
+  <line x1="450" y1="224" x2="450" y2="250" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="460" y="242" font-size="8" fill="#1E6B3A">Yes</text>
+
+  <!-- Step 2: dashboard.php -->
+  <rect x="330" y="250" width="240" height="30" fill="#D8D8D8" rx="6" stroke="#aaa"/>
+  <text x="450" y="269" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">dashboard.php</text>
+  <line x1="450" y1="280" x2="450" y2="302" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Step 3: sales-list → new sale -->
+  <rect x="330" y="302" width="240" height="30" fill="#D8D8D8" rx="6" stroke="#aaa"/>
+  <text x="450" y="321" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">sales-list.php → "New Sale"</text>
+  <line x1="450" y1="332" x2="450" y2="354" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Step 4: sale-form — add items -->
+  <rect x="330" y="354" width="240" height="34" fill="#D8D8D8" rx="6" stroke="#aaa"/>
+  <text x="450" y="372" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">sale-form.php</text>
+  <text x="450" y="384" font-size="8" fill="#777" text-anchor="middle">Scan / search product, add to cart</text>
+
+  <!-- Decision: at least 1 item? -->
+  <line x1="450" y1="388" x2="450" y2="410" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+  <polygon points="450,410 560,436 450,462 340,436" fill="#D8D8D8" stroke="#aaa"/>
+  <text x="450" y="436" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">≥ 1 item added?</text>
+
+  <!-- Error: no item selected -->
+  <line x1="560" y1="436" x2="680" y2="436" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#e)"/>
+  <rect x="680" y="420" width="185" height="32" fill="#FEE2E2" rx="6" stroke="#B91C1C"/>
+  <text x="772" y="437" font-size="9" fill="#B91C1C" text-anchor="middle" font-weight="bold">sale-form.php + Error</text>
+  <text x="772" y="449" font-size="8" fill="#B91C1C" text-anchor="middle">"Add at least one item"</text>
+  <text x="618" y="430" font-size="8" fill="#B91C1C">No</text>
+  <path d="M772,452 L772,500 L720,500 L720,410 L565,410" stroke="#B91C1C" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
+
+  <!-- Continue OK -->
+  <line x1="450" y1="462" x2="450" y2="488" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="460" y="480" font-size="8" fill="#1E6B3A">Yes</text>
+
+  <!-- Step 5: select payment -->
+  <rect x="330" y="488" width="240" height="30" fill="#D8D8D8" rx="6" stroke="#aaa"/>
+  <text x="450" y="507" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">Choose payment method</text>
+  <line x1="450" y1="518" x2="450" y2="540" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Step 6: confirm & save -->
+  <rect x="330" y="540" width="240" height="34" fill="#D8D8D8" rx="6" stroke="#aaa"/>
+  <text x="450" y="558" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">Save Sale</text>
+  <text x="450" y="570" font-size="8" fill="#777" text-anchor="middle">INSERT sale, sale_item, payment; trigger → stock</text>
+  <line x1="450" y1="574" x2="450" y2="596" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Decision: save success? -->
+  <polygon points="450,596 560,622 450,648 340,622" fill="#D8D8D8" stroke="#aaa"/>
+  <text x="450" y="622" font-size="10" fill="#333" text-anchor="middle" font-weight="bold">DB save OK?</text>
+
+  <!-- Error: DB failure -->
+  <line x1="560" y1="622" x2="680" y2="622" stroke="#B91C1C" stroke-width="1.5" marker-end="url(#e)"/>
+  <rect x="680" y="606" width="185" height="32" fill="#FEE2E2" rx="6" stroke="#B91C1C"/>
+  <text x="772" y="623" font-size="9" fill="#B91C1C" text-anchor="middle" font-weight="bold">sale-form.php + Error</text>
+  <text x="772" y="635" font-size="8" fill="#B91C1C" text-anchor="middle">"Sale could not be saved"</text>
+  <text x="618" y="616" font-size="8" fill="#B91C1C">No</text>
+
+  <!-- OK -->
+  <line x1="450" y1="648" x2="450" y2="670" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="460" y="662" font-size="8" fill="#1E6B3A">Yes</text>
+
+  <!-- Step 7: sale-view + success -->
+  <rect x="330" y="670" width="240" height="34" fill="#C0EDD0" rx="6" stroke="#1E6B3A"/>
+  <text x="450" y="688" font-size="10" fill="#1E6B3A" text-anchor="middle" font-weight="bold">sale-view.php</text>
+  <text x="450" y="700" font-size="8" fill="#1E6B3A" text-anchor="middle">"Sale saved. Receipt: RCP-013" ✓</text>
+  <line x1="450" y1="704" x2="450" y2="724" stroke="#666" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- END -->
+  <ellipse cx="450" cy="746" rx="55" ry="22" fill="#888" stroke="#666"/>
+  <text x="450" y="750" font-size="10" fill="white" text-anchor="middle" font-weight="bold">END</text>
+
+  <!-- Legend -->
+  <rect x="20" y="650" width="260" height="80" fill="#ECECEC" rx="6" stroke="#ccc"/>
+  <text x="35" y="670" font-size="10" font-weight="bold" fill="#444">Legend</text>
+  <ellipse cx="50" cy="688" rx="20" ry="12" fill="#888"/>
+  <text x="80" y="692" font-size="9" fill="#444">Start / End</text>
+  <rect x="35" y="700" width="30" height="18" fill="#D8D8D8" rx="4" stroke="#aaa"/>
+  <text x="80" y="712" font-size="9" fill="#444">Process step</text>
+  <polygon points="90,718 110,724 90,730 70,724" fill="#D8D8D8" stroke="#aaa"/>
+  <text x="125" y="728" font-size="9" fill="#444">Decision</text>
+  <line x1="35" y1="740" x2="65" y2="740" stroke="#B91C1C" stroke-width="2"/>
+  <text x="80" y="744" font-size="9" fill="#B91C1C">Error / failure path</text>
+</svg>

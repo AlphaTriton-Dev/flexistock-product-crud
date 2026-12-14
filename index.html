@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlexiStock POS – Configurable Point-of-Sale & Inventory System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #8B6914;
+      --gold-light:#B8860B;
+      --amber:     #F5C842;
+      --amber-soft:#FDE68A;
+      --bg:        #FAFAF7;
+      --white:     #FFFFFF;
+      --gray-100:  #F3F3EF;
+      --gray-200:  #E8E8E2;
+      --text:      #1A1A18;
+      --muted:     #6B6B62;
+      --dot:       #D1C99A;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { height: 36px; width: 36px; object-fit: contain; }
+    .nav-logo span { font-size: 1.1rem; font-weight: 800; color: var(--gold); letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.9rem; font-weight: 500; color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--white);
+      border: none; border-radius: 8px;
+      padding: 9px 20px; font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: background .2s, transform .15s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── DOT PATTERN ── */
+    .dots {
+      position: absolute; opacity: 0.5;
+      background-image: radial-gradient(circle, var(--dot) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 100px 5% 80px;
+      background: var(--white);
+    }
+    .hero .dots.tl { top: 60px; left: 0; width: 180px; height: 200px; }
+    .hero .dots.br { bottom: 40px; right: 0; width: 200px; height: 180px; }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 760px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--amber-soft); color: var(--gold);
+      border-radius: 100px; padding: 6px 18px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-logo { width: 90px; height: 90px; margin: 0 auto 20px; display: block; object-fit: contain; }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 900; color: var(--gold);
+      line-height: 1.0; letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .hero h1 span { color: var(--text); }
+    .hero-sub {
+      font-size: 1.15rem; color: var(--muted); max-width: 580px; margin: 0 auto 40px;
+      font-style: italic;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--white);
+      border: none; border-radius: 10px;
+      padding: 15px 32px; font-size: 1rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(139,105,20,0.25);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(139,105,20,0.3); }
+    .btn-secondary {
+      background: var(--white); color: var(--gold);
+      border: 2px solid var(--amber); border-radius: 10px;
+      padding: 13px 28px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .2s, transform .15s;
+    }
+    .btn-secondary:hover { background: var(--amber-soft); transform: translateY(-2px); }
+    .hero-note { margin-top: 20px; font-size: 0.82rem; color: var(--muted); }
+
+    /* amber bottom strip */
+    .hero::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 8px; background: var(--amber);
+    }
+
+    /* ── PROBLEM STRIP ── */
+    .problem {
+      background: var(--gray-100);
+      padding: 72px 5%;
+      text-align: center;
+    }
+    .problem p {
+      max-width: 680px; margin: 0 auto;
+      font-size: 1.1rem; color: var(--muted); line-height: 1.8;
+    }
+    .problem p strong { color: var(--gold); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 88px 5%; }
+    .section-label {
+      display: inline-block; background: var(--amber-soft); color: var(--gold);
+      border-radius: 100px; padding: 4px 14px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--text); letter-spacing: -0.02em; margin-bottom: 14px; }
+    .section-desc { font-size: 1rem; color: var(--muted); max-width: 560px; margin-bottom: 48px; }
+
+    /* ── FEATURES ── */
+    .features { background: var(--white); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px;
+    }
+    .feat-card {
+      background: var(--bg); border: 1px solid var(--gray-200);
+      border-radius: 16px; padding: 32px 28px;
+      border-top: 4px solid var(--amber);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .feat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+    .feat-num {
+      width: 36px; height: 36px; background: var(--amber);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 800; color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .feat-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+    .feat-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── HOW IT'S DIFFERENT ── */
+    .different { background: var(--gray-100); position: relative; overflow: hidden; }
+    .different .dots.tr { top: 20px; right: 0; width: 180px; height: 160px; }
+    .different-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;
+    }
+    .diff-card {
+      background: var(--white); border-radius: 16px; padding: 32px 28px;
+      border-left: 4px solid var(--amber);
+    }
+    .diff-card h3 { font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+    .diff-card p, .diff-card ul { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+    .diff-card ul { padding-left: 18px; }
+    .diff-card ul li { margin-bottom: 4px; }
+    .diff-quote {
+      margin-top: 44px;
+      border-left: 4px solid var(--amber);
+      padding: 16px 20px;
+      background: var(--amber-soft);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.95rem; font-style: italic; color: var(--gold);
+      max-width: 720px;
+    }
+
+    /* ── WHO IT'S FOR ── */
+    .who { background: var(--white); }
+    .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .who-card {
+      background: var(--bg); border-radius: 14px; padding: 28px 22px; text-align: center;
+      border: 1px solid var(--gray-200);
+      transition: border-color .2s, transform .2s;
+    }
+    .who-card:hover { border-color: var(--amber); transform: translateY(-3px); }
+    .who-icon { font-size: 2.4rem; margin-bottom: 12px; }
+    .who-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .who-card p { font-size: 0.82rem; color: var(--muted); }
+
+    /* ── DOWNLOAD ── */
+    .download {
+      background: var(--gold);
+      position: relative; overflow: hidden;
+      text-align: center; padding: 88px 5%;
+    }
+    .download .dots { opacity: 0.15; background-image: radial-gradient(circle, #fff 1.5px, transparent 1.5px); }
+    .download .dots.tl { top: 0; left: 0; width: 220px; height: 180px; }
+    .download .dots.br { bottom: 0; right: 0; width: 220px; height: 180px; }
+    .download h2 { color: var(--white); font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
+    .download p { color: rgba(255,255,255,0.8); font-size: 1.05rem; max-width: 520px; margin: 0 auto 40px; }
+    .download-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .dl-btn {
+      background: var(--white); color: var(--gold);
+      border: none; border-radius: 12px;
+      padding: 16px 28px; font-size: 0.95rem; font-weight: 700;
+      cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .dl-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .dl-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .dl-btn-label { text-align: left; }
+    .dl-btn-label small { display: block; font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+    .dl-btn-label strong { font-size: 1rem; }
+    .download-note { margin-top: 20px; font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text); color: rgba(255,255,255,0.5);
+      padding: 40px 5%; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 10px; }
+    .footer-logo img { height: 32px; width: 32px; object-fit: contain; opacity: 0.8; }
+    .footer-logo span { font-size: 1rem; font-weight: 700; color: rgba(255,255,255,0.75); }
+    footer p { font-size: 0.82rem; }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    footer a:hover { color: var(--amber); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 2.6rem; }
+      .hero-actions { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 320px; justify-content: center; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <img src="Images/Flexistock logo.png" alt="FlexiStock POS logo" />
+      <span>FlexiStock POS</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#different">Why FlexiStock</a></li>
+      <li><a href="#who">Who It's For</a></li>
+      <li><a href="#download">Download</a></li>
+    </ul>
+    <a class="nav-cta" href="#download">Download Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="dots tl"></div>
+    <div class="dots br"></div>
+    <div class="hero-inner">
+      <div class="hero-badge">IM1-Advance · Database System</div>
+      <img src="Images/Flexistock logo.png" class="hero-logo" alt="FlexiStock POS" />
+      <h1>FLEXI<span>STOCK</span><br/>POS</h1>
+      <p class="hero-sub">A Configurable Point-of-Sale and Inventory Management Database System</p>
+      <div class="hero-actions">
+        <a href="#download" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download FlexiStock
+        </a>
+        <a href="#features" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Learn More
+        </a>
+      </div>
+      <p class="hero-note">Free to use · Desktop application · MySQL backend</p>
+    </div>
+  </section>
+
+  <!-- PROBLEM STRIP -->
+  <div class="problem">
+    <p>
+      Many small businesses still track sales in a <strong>notebook</strong>, stock in a <strong>spreadsheet</strong>, and write receipts <strong>by hand</strong> —
+      leading to wrong totals, missed entries, and stock counts that drift from reality.
+      FlexiStock fixes that with <strong>one unified system</strong>.
+    </p>
+  </div>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section-label">Core Features</div>
+    <h2>Everything in one place</h2>
+    <p class="section-desc">FlexiStock brings sales, receipts, inventory, and purchasing into a single relational database — so every sale automatically updates your stock.</p>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-num">01</div>
+        <h3>Sales Recording</h3>
+        <p>Items sold are recorded in one central place instead of a notebook. No more duplicate or lost entries.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">02</div>
+        <h3>Automatic Receipts</h3>
+        <p>Receipts are generated automatically — no handwriting, no calculation errors, no wrong totals.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">03</div>
+        <h3>Real-Time Stock</h3>
+        <p>Every sale updates inventory instantly, so your stock counts always match your actual sales.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-num">04</div>
+        <h3>Purchasing & Restocking</h3>
+        <p>Restocking is tracked in the same database so items never run out or pile up unnoticed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT'S DIFFERENT -->
+  <section class="different" id="different">
+    <div class="dots tr"></div>
+    <div class="section-label">What Makes It Different</div>
+    <h2>One schema, many stores</h2>
+    <p class="section-desc">Typical POS systems are hard-coded for one type of business. FlexiStock keeps configuration as data, not schema — so the same system works for anyone.</p>
+    <div class="different-grid">
+      <div class="diff-card">
+        <h3>Your Business Name</h3>
+        <p>The store profile is stored as data, so each business can rename the system to their own brand — no code changes required.</p>
+      </div>
+      <div class="diff-card">
+        <h3>Module Toggles</h3>
+        <ul>
+          <li>Expiration tracking</li>
+          <li>Batch / lot tracking</li>
+          <li>Discounts</li>
+          <li>Supplier management</li>
+        </ul>
+        <p style="margin-top:10px;">Turn features on or off per store — same tables, different configuration.</p>
+      </div>
+      <div class="diff-card">
+        <h3>Custom Product Fields</h3>
+        <p>Define extra product details per business without adding columns to the schema. A pharmacy can track expiry; a canteen can skip it entirely.</p>
+      </div>
+    </div>
+    <div class="diff-quote">
+      "Typical POS databases are hard-coded for one business. FlexiStock keeps configuration as data, not schema."
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="who" id="who">
+    <div class="section-label">Who It's For</div>
+    <h2>Built for small &amp; medium retail</h2>
+    <p class="section-desc">FlexiStock adapts to your store type — same system, different configuration. No redesign needed.</p>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="who-icon">🔧</div>
+        <h3>Hardware Store</h3>
+        <p>Expiration tracking off. Focus on stock levels and purchase orders.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">💊</div>
+        <h3>Pharmacy</h3>
+        <p>Expiration and batch/lot tracking on. Never miss an expiry date.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🏪</div>
+        <h3>Sari-Sari Store</h3>
+        <p>Simple sales recording and inventory — finally replace that notebook.</p>
+      </div>
+      <div class="who-card">
+        <div class="who-icon">🍱</div>
+        <h3>Campus Canteen</h3>
+        <p>Discounts switched on. Handle student promos with zero hassle.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="download" id="download">
+    <div class="dots tl"></div>
+    <div class="dots br"></div>
+    <h2>Get FlexiStock POS</h2>
+    <p>Download the system and start managing your store the right way — one database, everything connected.</p>
+    <div class="download-buttons">
+      <!-- Replace href="#" with your actual download link -->
+      <a href="#" class="dl-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.39.07 2.35.74 3.15.8 1.19-.24 2.33-.93 3.6-.84 1.52.12 2.66.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.39-1.3 2.76-2.63 3.99zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+        </svg>
+        <div class="dl-btn-label">
+          <small>Download for</small>
+          <strong>macOS</strong>
+        </div>
+      </a>
+      <a href="#" class="dl-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 12V6.75l6-1.25V12H3zm0 .75h6v5.75L3 17.25V12.75zm6.75-6.5L21 4v8h-11.25V6.25zm0 6.5H21v8l-11.25-1.75V12.75z"/>
+        </svg>
+        <div class="dl-btn-label">
+          <small>Download for</small>
+          <strong>Windows</strong>
+        </div>
+      </a>
+      <a href="#" class="dl-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <div class="dl-btn-label">
+          <small>Download</small>
+          <strong>SQL Script</strong>
+        </div>
+      </a>
+    </div>
+    <p class="download-note">Built with MySQL · Includes sample data &amp; 13 analytical queries · IM1-Advance Database System project</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">
+      <img src="Images/Flexistock logo.png" alt="FlexiStock POS" />
+      <span>FlexiStock POS</span>
+    </div>
+    <p>Built by John Ian B. Dolor &amp; Lanz P. Enciso · IM1-Advance Database System</p>
+    <p><a href="#download">Download</a> · <a href="#features">Features</a></p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products – FlexiStock POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <!-- Replace src with logo.png once file is in folder -->
+      <div style="width:32px;height:32px;background:var(--color-accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--color-primary);font-size:0.85rem;">FS</div>
+      <span>FlexiStock</span>
+    </div>
+    <nav>
+      <a href="#"><span class="icon">📊</span> Dashboard</a>
+      <a href="list.html" class="active"><span class="icon">📦</span> Products</a>
+      <a href="#"><span class="icon">🧾</span> Sales</a>
+      <a href="#"><span class="icon">🛒</span> Purchase Orders</a>
+      <a href="#"><span class="icon">🏪</span> Suppliers</a>
+      <a href="#"><span class="icon">👥</span> Customers</a>
+      <a href="#"><span class="icon">↩️</span> Returns</a>
+      <a href="#"><span class="icon">📈</span> Reports</a>
+      <a href="#"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer">FlexiStock POS v1.0</div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <h1>Products</h1>
+      <div class="topbar-actions">
+        <div class="user-pill">
+          <div class="user-avatar">LE</div>
+          <span>Lanz Enciso · Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <!-- Page header -->
+      <div class="page-header">
+        <div>
+          <h2>Product List</h2>
+          <p>10 products across 5 categories · 3 items below reorder level</p>
+        </div>
+        <a href="form.html" class="btn btn-primary">
+          + Add Product
+        </a>
+      </div>
+
+      <!-- Toolbar: search + filter -->
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" placeholder="Search by name, SKU or barcode…" value="" />
+        </div>
+        <select>
+          <option value="">All Categories</option>
+          <option value="1">Beverages</option>
+          <option value="2">Snacks</option>
+          <option value="3">Canned Goods</option>
+          <option value="4">Personal Care</option>
+          <option value="5">Stationery</option>
+        </select>
+        <select>
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+        <select>
+          <option value="">Stock Level</option>
+          <option value="ok">In Stock</option>
+          <option value="low">Low Stock</option>
+          <option value="out">Out of Stock</option>
+        </select>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>SKU</th>
+              <th>Product Name</th>
+              <th>Category</th>
+              <th>Selling Price</th>
+              <th>Stock (pcs)</th>
+              <th>Reorder Level</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+
+            <!-- Row 1 — from seed: product_id 1 -->
+            <tr>
+              <td><code>BEV-001</code></td>
+              <td>
+                <strong>Royal Tru-Orange 500ml</strong><br>
+                <span class="td-muted">Barcode: 4800888011054</span>
+              </td>
+              <td>Beverages</td>
+              <td>₱ 22.00</td>
+              <td>46</td>
+              <td>24</td>
+              <td><span class="badge badge-ok">In Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 2 — product_id 2 -->
+            <tr>
+              <td><code>BEV-002</code></td>
+              <td>
+                <strong>C2 Apple Green Tea 230ml</strong><br>
+                <span class="td-muted">Barcode: 4800444020019</span>
+              </td>
+              <td>Beverages</td>
+              <td>₱ 16.00</td>
+              <td>65</td>
+              <td>36</td>
+              <td><span class="badge badge-ok">In Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 3 — product_id 3 -->
+            <tr>
+              <td><code>SNK-001</code></td>
+              <td>
+                <strong>Lays Classic 48g</strong><br>
+                <span class="td-muted">Barcode: 4800016011507</span>
+              </td>
+              <td>Snacks</td>
+              <td>₱ 25.00</td>
+              <td>36</td>
+              <td>20</td>
+              <td><span class="badge badge-ok">In Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 4 — product_id 4 -->
+            <tr>
+              <td><code>SNK-002</code></td>
+              <td>
+                <strong>Rebisco Crackers 10pc</strong><br>
+                <span class="td-muted">Barcode: 4800041201101</span>
+              </td>
+              <td>Snacks</td>
+              <td>₱ 12.00</td>
+              <td>57</td>
+              <td>30</td>
+              <td><span class="badge badge-ok">In Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 5 — product_id 5, LOW STOCK warning -->
+            <tr>
+              <td><code>CAN-001</code></td>
+              <td>
+                <strong>Century Tuna Chunks 155g</strong><br>
+                <span class="td-muted">Barcode: 4800016085069</span>
+              </td>
+              <td>Canned Goods</td>
+              <td>₱ 39.75</td>
+              <td>18</td>
+              <td>24</td>
+              <td><span class="badge badge-low">Low Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 6 — product_id 6 -->
+            <tr>
+              <td><code>CAN-002</code></td>
+              <td>
+                <strong>Argentina Corned Beef 150g</strong><br>
+                <span class="td-muted">Barcode: 4800016085076</span>
+              </td>
+              <td>Canned Goods</td>
+              <td>₱ 48.00</td>
+              <td>47</td>
+              <td>24</td>
+              <td><span class="badge badge-ok">In Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 7 — product_id 7, LOW STOCK -->
+            <tr>
+              <td><code>CAR-001</code></td>
+              <td>
+                <strong>Head &amp; Shoulders 170ml</strong><br>
+                <span class="td-muted">Barcode: 4800088601012</span>
+              </td>
+              <td>Personal Care</td>
+              <td>₱ 89.00</td>
+              <td>24</td>
+              <td>12</td>
+              <td><span class="badge badge-ok">In Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 8 — product_id 8 -->
+            <tr>
+              <td><code>CAR-002</code></td>
+              <td>
+                <strong>Safeguard Bar Soap 90g</strong><br>
+                <span class="td-muted">Barcode: 4800088400019</span>
+              </td>
+              <td>Personal Care</td>
+              <td>₱ 30.50</td>
+              <td>68</td>
+              <td>36</td>
+              <td><span class="badge badge-ok">In Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 9 — product_id 9, LOW STOCK -->
+            <tr>
+              <td><code>STA-001</code></td>
+              <td>
+                <strong>Mongol Pencil No.2</strong><br>
+                <span class="td-muted">Barcode: 4800041300055</span>
+              </td>
+              <td>Stationery</td>
+              <td>₱ 8.00</td>
+              <td>45</td>
+              <td>50</td>
+              <td><span class="badge badge-low">Low Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 10 — product_id 10 -->
+            <tr>
+              <td><code>STA-002</code></td>
+              <td>
+                <strong>Pad Paper A4 (100s)</strong><br>
+                <span class="td-muted">Barcode: 4800041300062</span>
+              </td>
+              <td>Stationery</td>
+              <td>₱ 55.00</td>
+              <td>28</td>
+              <td>15</td>
+              <td><span class="badge badge-ok">In Stock</span></td>
+              <td>
+                <div class="td-actions">
+                  <a href="form.html" class="btn btn-secondary btn-sm">Edit</a>
+                  <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+        <!--
+          EMPTY STATE — shown when no products match the search/filter.
+          In production this div is shown/hidden by PHP based on query result count.
+        -->
+        <!--
+        <div class="empty-state">
+          <div class="empty-icon">📦</div>
+          <p>No products found. Try a different search or filter.</p>
+          <a href="form.html" class="btn btn-primary">Add the first product</a>
+        </div>
+        -->
+
+      </div><!-- /.table-wrap -->
+
+    </main><!-- /.content -->
+  </div><!-- /.main -->
+</div><!-- /.wrapper -->
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Product – FlexiStock POS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div style="width:32px;height:32px;background:var(--color-accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--color-primary);font-size:0.85rem;">FS</div>
+      <span>FlexiStock</span>
+    </div>
+    <nav>
+      <a href="#"><span class="icon">📊</span> Dashboard</a>
+      <a href="list.html" class="active"><span class="icon">📦</span> Products</a>
+      <a href="#"><span class="icon">🧾</span> Sales</a>
+      <a href="#"><span class="icon">🛒</span> Purchase Orders</a>
+      <a href="#"><span class="icon">🏪</span> Suppliers</a>
+      <a href="#"><span class="icon">👥</span> Customers</a>
+      <a href="#"><span class="icon">↩️</span> Returns</a>
+      <a href="#"><span class="icon">📈</span> Reports</a>
+      <a href="#"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer">FlexiStock POS v1.0</div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <div class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <h1>Products › Add Product</h1>
+      <div class="topbar-actions">
+        <div class="user-pill">
+          <div class="user-avatar">LE</div>
+          <span>Lanz Enciso · Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+
+      <div class="page-header">
+        <div>
+          <h2>Add Product</h2>
+          <p>Fill in the details below. Fields marked <span style="color:var(--color-error)">*</span> are required.</p>
+        </div>
+        <a href="list.html" class="btn btn-secondary">← Back to List</a>
+      </div>
+
+      <!--
+        ACTION="#" keeps the form static.
+        In Week 15 this becomes action="product-save.php" method="post".
+        Every name="..." matches the exact column name in the product table
+        so PHP can read $_POST['product_name'], $_POST['category_id'], etc.
+      -->
+      <form action="#" method="post" class="form-card" novalidate>
+
+        <!-- Section 1: Basic Info -->
+        <div class="form-section-title">Basic Information</div>
+
+        <div class="form-row">
+          <!-- name="sku" → product.sku VARCHAR(50) NOT NULL -->
+          <div class="form-group">
+            <label for="sku">SKU <span class="required-mark">*</span></label>
+            <input
+              id="sku"
+              name="sku"
+              type="text"
+              maxlength="50"
+              required
+              placeholder="e.g. BEV-001"
+              class="form-input"
+            />
+            <span class="form-hint">Must be unique across all products.</span>
+          </div>
+
+          <!-- name="barcode" → product.barcode VARCHAR(50) NULL -->
+          <div class="form-group">
+            <label for="barcode">Barcode</label>
+            <input
+              id="barcode"
+              name="barcode"
+              type="text"
+              maxlength="50"
+              placeholder="e.g. 4800888011054"
+              class="form-input"
+            />
+            <span class="form-hint">Optional. Leave blank if no barcode.</span>
+          </div>
+        </div>
+
+        <!-- name="product_name" → product.product_name VARCHAR(150) NOT NULL -->
+        <div class="form-group full">
+          <label for="product_name">Product Name <span class="required-mark">*</span></label>
+          <!--
+            ERROR STATE EXAMPLE:
+            The input below shows how an error looks (class="form-input input-error")
+            and the accompanying .form-error paragraph.
+            In Week 15, PHP will echo these when validation fails.
+          -->
+          <input
+            id="product_name"
+            name="product_name"
+            type="text"
+            maxlength="150"
+            required
+            placeholder="e.g. Royal Tru-Orange 500ml"
+            class="form-input input-error"
+            value=""
+          />
+          <!-- Sample error message — PHP will show this when product_name is empty -->
+          <p class="form-error">✕ Please enter a product name.</p>
+        </div>
+
+        <!-- Section 2: Classification -->
+        <div class="form-section-title">Classification</div>
+
+        <div class="form-row">
+          <!-- name="category_id" → product.category_id INT (FK → category) NOT NULL -->
+          <div class="form-group">
+            <label for="category_id">Category <span class="required-mark">*</span></label>
+            <select id="category_id" name="category_id" required class="form-input">
+              <option value="">Choose one</option>
+              <!-- Options come from: SELECT category_id, category_name FROM category -->
+              <option value="1">Beverages</option>
+              <option value="2">Snacks</option>
+              <option value="3">Canned Goods</option>
+              <option value="4">Personal Care</option>
+              <option value="5">Stationery</option>
+            </select>
+          </div>
+
+          <!-- name="base_unit_id" → product.base_unit_id INT (FK → unit) NOT NULL -->
+          <div class="form-group">
+            <label for="base_unit_id">Base Unit <span class="required-mark">*</span></label>
+            <select id="base_unit_id" name="base_unit_id" required class="form-input">
+              <option value="">Choose one</option>
+              <!-- Options from: SELECT unit_id, unit_name, abbreviation FROM unit -->
+              <option value="1">Piece (pc)</option>
+              <option value="2">Pack (pk)</option>
+              <option value="3">Box (bx)</option>
+              <option value="4">Bottle (btl)</option>
+              <option value="5">Kilogram (kg)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- name="tax_rate_id" → product.tax_rate_id INT (FK → tax_rate) NOT NULL -->
+          <div class="form-group">
+            <label for="tax_rate_id">Tax Rate <span class="required-mark">*</span></label>
+            <select id="tax_rate_id" name="tax_rate_id" required class="form-input">
+              <option value="">Choose one</option>
+              <!-- Options from: SELECT tax_rate_id, tax_name, rate_percent FROM tax_rate -->
+              <option value="1">VAT 12%</option>
+              <option value="2">VAT Exempt (0%)</option>
+            </select>
+          </div>
+
+          <!-- name="is_active" → product.is_active TINYINT(1) -->
+          <div class="form-group" style="justify-content:flex-end;padding-bottom:4px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:auto;">
+              <input
+                id="is_active"
+                name="is_active"
+                type="checkbox"
+                value="1"
+                checked
+                style="width:16px;height:16px;accent-color:var(--color-primary);cursor:pointer;"
+              />
+              Active (visible in sales)
+            </label>
+          </div>
+        </div>
+
+        <!-- Section 3: Pricing -->
+        <div class="form-section-title">Pricing & Stock</div>
+
+        <div class="form-row">
+          <!-- name="selling_price" → product.selling_price DECIMAL(12,2) NOT NULL -->
+          <div class="form-group">
+            <label for="selling_price">Selling Price (₱) <span class="required-mark">*</span></label>
+            <input
+              id="selling_price"
+              name="selling_price"
+              type="number"
+              min="0"
+              step="0.01"
+              required
+              placeholder="0.00"
+              class="form-input"
+            />
+          </div>
+
+          <!-- name="reorder_level" → product.reorder_level INT UNSIGNED NOT NULL -->
+          <div class="form-group">
+            <label for="reorder_level">Reorder Level <span class="required-mark">*</span></label>
+            <input
+              id="reorder_level"
+              name="reorder_level"
+              type="number"
+              min="0"
+              step="1"
+              required
+              placeholder="e.g. 24"
+              class="form-input"
+            />
+            <span class="form-hint">Alert shown when stock falls below this.</span>
+          </div>
+        </div>
+
+        <!-- Section 4: Form Actions -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Product</button>
+          <a href="list.html" class="btn btn-secondary">Cancel</a>
+        </div>
+
+      </form>
+
+    </main><!-- /.content -->
+  </div><!-- /.main -->
+</div><!-- /.wrapper -->
+
+</body>
+</html>

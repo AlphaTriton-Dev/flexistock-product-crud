@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" font-family="Arial, sans-serif">
+  <rect width="1200" height="750" fill="#F0F0F0"/>
+  <text x="600" y="28" font-size="13" font-weight="bold" fill="#333" text-anchor="middle">WIREFRAME 3 · Add/Edit Product Form (Desktop 1200×750) · product + category + unit + tax_rate</text>
+
+  <!-- Sidebar -->
+  <rect x="10" y="40" width="180" height="700" fill="#D0D0D0" rx="4"/>
+  <text x="100" y="65" font-size="11" font-weight="bold" fill="#555" text-anchor="middle">[LOGO] FlexiStock</text>
+  <line x1="10" y1="75" x2="190" y2="75" stroke="#aaa" stroke-width="1"/>
+  <text x="20" y="100" font-size="10" fill="#444">■ Products (active)</text>
+
+  <!-- Topbar -->
+  <rect x="200" y="40" width="985" height="40" fill="#E0E0E0"/>
+  <text x="215" y="64" font-size="12" font-weight="bold" fill="#333">Products › Add Product</text>
+
+  <!-- Page header -->
+  <text x="210" y="102" font-size="13" font-weight="bold" fill="#222">Add Product</text>
+  <text x="210" y="116" font-size="9" fill="#888">* required fields — name= attribute matches column in product table</text>
+  <rect x="1070" y="88" width="110" height="30" fill="#D0D0D0" rx="6" stroke="#bbb"/>
+  <text x="1125" y="107" font-size="10" fill="#555" text-anchor="middle">← Back to List</text>
+
+  <!-- Form card -->
+  <rect x="205" y="128" width="680" height="590" fill="#D8D8D8" rx="8"/>
+
+  <!-- Section: Basic Information -->
+  <text x="225" y="150" font-size="9" font-weight="bold" fill="#777" letter-spacing="1">BASIC INFORMATION</text>
+  <line x1="225" y1="155" x2="860" y2="155" stroke="#bbb" stroke-width="1"/>
+
+  <!-- SKU + Barcode row -->
+  <text x="225" y="176" font-size="10" font-weight="bold" fill="#333">SKU *</text>
+  <rect x="225" y="180" width="295" height="30" fill="#E8E8E8" rx="4" stroke="#bbb" stroke-width="1"/>
+  <text x="240" y="199" font-size="9" fill="#aaa">e.g. BEV-001</text>
+  <text x="225" y="175" font-size="8" fill="#999">name="sku" VARCHAR(50)</text>
+
+  <text x="540" y="176" font-size="10" font-weight="bold" fill="#333">Barcode</text>
+  <rect x="540" y="180" width="295" height="30" fill="#E8E8E8" rx="4" stroke="#bbb" stroke-width="1"/>
+  <text x="555" y="199" font-size="9" fill="#aaa">e.g. 4800888011054</text>
+  <text x="540" y="175" font-size="8" fill="#999">name="barcode" VARCHAR(50) NULL</text>
+
+  <!-- Product Name (full width) with ERROR state -->
+  <text x="225" y="228" font-size="10" font-weight="bold" fill="#333">Product Name *</text>
+  <text x="225" y="225" font-size="8" fill="#999">name="product_name" VARCHAR(150)</text>
+  <rect x="225" y="232" width="610" height="30" fill="#E8E8E8" rx="4" stroke="#B91C1C" stroke-width="2"/>
+  <text x="240" y="251" font-size="9" fill="#aaa">e.g. Royal Tru-Orange 500ml</text>
+  <!-- Error message -->
+  <text x="225" y="273" font-size="9" fill="#B91C1C">✕ Please enter a product name.</text>
+
+  <!-- Section: Classification -->
+  <text x="225" y="295" font-size="9" font-weight="bold" fill="#777" letter-spacing="1">CLASSIFICATION</text>
+  <line x1="225" y1="300" x2="860" y2="300" stroke="#bbb" stroke-width="1"/>
+
+  <!-- Category + Base Unit -->
+  <text x="225" y="320" font-size="10" font-weight="bold" fill="#333">Category *</text>
+  <text x="225" y="317" font-size="8" fill="#999">name="category_id" FK → category</text>
+  <rect x="225" y="324" width="295" height="30" fill="#E8E8E8" rx="4" stroke="#bbb" stroke-width="1"/>
+  <text x="240" y="343" font-size="9" fill="#666">▼ Choose one (Beverages, Snacks…)</text>
+
+  <text x="540" y="320" font-size="10" font-weight="bold" fill="#333">Base Unit *</text>
+  <text x="540" y="317" font-size="8" fill="#999">name="base_unit_id" FK → unit</text>
+  <rect x="540" y="324" width="295" height="30" fill="#E8E8E8" rx="4" stroke="#bbb" stroke-width="1"/>
+  <text x="555" y="343" font-size="9" fill="#666">▼ Choose one (Piece, Bottle…)</text>
+
+  <!-- Tax Rate + is_active -->
+  <text x="225" y="372" font-size="10" font-weight="bold" fill="#333">Tax Rate *</text>
+  <text x="225" y="369" font-size="8" fill="#999">name="tax_rate_id" FK → tax_rate</text>
+  <rect x="225" y="376" width="295" height="30" fill="#E8E8E8" rx="4" stroke="#bbb" stroke-width="1"/>
+  <text x="240" y="395" font-size="9" fill="#666">▼ VAT 12% / VAT Exempt</text>
+
+  <rect x="545" y="380" width="14" height="14" fill="#E8E8E8" rx="2" stroke="#999" stroke-width="1"/>
+  <text x="565" y="393" font-size="10" fill="#444">Active (visible in sales)</text>
+  <text x="540" y="369" font-size="8" fill="#999">name="is_active" TINYINT(1) checkbox</text>
+
+  <!-- Section: Pricing -->
+  <text x="225" y="430" font-size="9" font-weight="bold" fill="#777" letter-spacing="1">PRICING &amp; STOCK</text>
+  <line x1="225" y1="435" x2="860" y2="435" stroke="#bbb" stroke-width="1"/>
+
+  <!-- Selling Price + Reorder Level -->
+  <text x="225" y="455" font-size="10" font-weight="bold" fill="#333">Selling Price (₱) *</text>
+  <text x="225" y="452" font-size="8" fill="#999">name="selling_price" DECIMAL(12,2) min=0 step=0.01</text>
+  <rect x="225" y="459" width="295" height="30" fill="#E8E8E8" rx="4" stroke="#bbb" stroke-width="1"/>
+  <text x="240" y="478" font-size="9" fill="#aaa">0.00</text>
+
+  <text x="540" y="455" font-size="10" font-weight="bold" fill="#333">Reorder Level *</text>
+  <text x="540" y="452" font-size="8" fill="#999">name="reorder_level" INT UNSIGNED min=0</text>
+  <rect x="540" y="459" width="295" height="30" fill="#E8E8E8" rx="4" stroke="#bbb" stroke-width="1"/>
+  <text x="555" y="478" font-size="9" fill="#aaa">e.g. 24</text>
+
+  <!-- Form actions -->
+  <line x1="225" y1="665" x2="860" y2="665" stroke="#bbb" stroke-width="1"/>
+  <rect x="225" y="675" width="120" height="32" fill="#888" rx="6"/>
+  <text x="285" y="694" font-size="10" fill="white" text-anchor="middle">Save Product</text>
+  <rect x="360" y="675" width="90" height="32" fill="#D0D0D0" rx="6" stroke="#bbb"/>
+  <text x="405" y="694" font-size="10" fill="#555" text-anchor="middle">Cancel</text>
+</svg>
