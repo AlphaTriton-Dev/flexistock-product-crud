@@ -27,7 +27,7 @@ CREATE TABLE module (
   module_code  VARCHAR(50)  NOT NULL,
   module_name  VARCHAR(100) NOT NULL,
   description  VARCHAR(255) NULL,
-  is_enabled   TINYINT(1)   NOT NULL DEFAULT 1,
+  is_enabled   BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_module  PRIMARY KEY (module_id),
   CONSTRAINT uq_module_code UNIQUE (module_code)
 );
@@ -65,7 +65,7 @@ CREATE TABLE staff (
   username      VARCHAR(50)  NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
   contact_number VARCHAR(30) NULL,
-  is_active     TINYINT(1)   NOT NULL DEFAULT 1,
+  is_active     BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_staff    PRIMARY KEY (staff_id),
   CONSTRAINT uq_username UNIQUE (username),
   CONSTRAINT fk_staff_role FOREIGN KEY (role_id) REFERENCES role (role_id) ON DELETE RESTRICT
@@ -94,7 +94,7 @@ CREATE TABLE tax_rate (
   tax_rate_id  SERIAL NOT NULL,
   tax_name     VARCHAR(50)    NOT NULL,
   rate_percent DECIMAL(5,2)   NOT NULL CHECK (rate_percent >= 0),
-  is_active    TINYINT(1)     NOT NULL DEFAULT 1,
+  is_active    BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_tax_rate  PRIMARY KEY (tax_rate_id),
   CONSTRAINT uq_tax_name  UNIQUE (tax_name)
 );
@@ -109,7 +109,7 @@ CREATE TABLE product (
   product_name  VARCHAR(150)   NOT NULL,
   selling_price DECIMAL(12,2)  NOT NULL CHECK (selling_price >= 0),
   reorder_level INTEGER   NOT NULL DEFAULT 0,
-  is_active     TINYINT(1)     NOT NULL DEFAULT 1,
+  is_active     BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_product  PRIMARY KEY (product_id),
   CONSTRAINT uq_sku      UNIQUE (sku),
   CONSTRAINT uq_barcode  UNIQUE (barcode),
@@ -151,7 +151,7 @@ CREATE TABLE supplier (
   supplier_id   SERIAL NOT NULL,
   supplier_name VARCHAR(150) NOT NULL,
   address       VARCHAR(255) NULL,
-  is_active     TINYINT(1)   NOT NULL DEFAULT 1,
+  is_active     BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_supplier    PRIMARY KEY (supplier_id),
   CONSTRAINT uq_supplier_name UNIQUE (supplier_name)
 );
@@ -162,7 +162,7 @@ CREATE TABLE supplier_contact (
   contact_type    VARCHAR(30)  NOT NULL,
   contact_value   VARCHAR(100) NOT NULL,
   contact_person  VARCHAR(100) NULL,
-  is_primary      TINYINT(1)   NOT NULL DEFAULT 0,
+  is_primary      BOOLEAN      NOT NULL DEFAULT FALSE,
   CONSTRAINT pk_supplier_contact PRIMARY KEY (contact_id),
   CONSTRAINT fk_sc_supplier FOREIGN KEY (supplier_id) REFERENCES supplier (supplier_id) ON DELETE CASCADE
 );
@@ -172,7 +172,7 @@ CREATE TABLE customer (
   full_name   VARCHAR(150)   NOT NULL,
   address     VARCHAR(255)   NULL,
   credit_limit DECIMAL(12,2) NOT NULL DEFAULT 0.00,
-  is_active   TINYINT(1)     NOT NULL DEFAULT 1,
+  is_active   BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_customer PRIMARY KEY (customer_id)
 );
 
@@ -181,7 +181,7 @@ CREATE TABLE customer_contact (
   customer_id   INTEGER NOT NULL,
   contact_type  VARCHAR(30)  NOT NULL,
   contact_value VARCHAR(100) NOT NULL,
-  is_primary    TINYINT(1)   NOT NULL DEFAULT 0,
+  is_primary    BOOLEAN      NOT NULL DEFAULT FALSE,
   CONSTRAINT pk_customer_contact PRIMARY KEY (contact_id),
   CONSTRAINT fk_cc_customer FOREIGN KEY (customer_id) REFERENCES customer (customer_id) ON DELETE CASCADE
 );
@@ -253,7 +253,7 @@ CREATE TABLE discount (
   discount_value DECIMAL(12,2)  NOT NULL CHECK (discount_value >= 0),
   start_date     DATE           NULL,
   end_date       DATE           NULL,
-  is_active      TINYINT(1)     NOT NULL DEFAULT 1,
+  is_active      BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_discount    PRIMARY KEY (discount_id),
   CONSTRAINT uq_discount_name UNIQUE (discount_name)
 );
@@ -261,7 +261,7 @@ CREATE TABLE discount (
 CREATE TABLE payment_method (
   method_id   SERIAL NOT NULL,
   method_name VARCHAR(50)  NOT NULL,
-  is_active   TINYINT(1)   NOT NULL DEFAULT 1,
+  is_active   BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_payment_method PRIMARY KEY (method_id),
   CONSTRAINT uq_method_name    UNIQUE (method_name)
 );
@@ -329,7 +329,7 @@ CREATE TABLE sale_return_item (
   return_id         INTEGER   NOT NULL,
   sale_item_id      BIGINT NOT NULL,
   quantity_returned DECIMAL(12,3)  NOT NULL CHECK (quantity_returned > 0),
-  restock           TINYINT(1)     NOT NULL DEFAULT 1,
+  restock           BOOLEAN      NOT NULL DEFAULT TRUE,
   CONSTRAINT pk_sale_return_item PRIMARY KEY (return_item_id),
   CONSTRAINT uq_sri UNIQUE (return_id, sale_item_id),
   CONSTRAINT fk_sri_return    FOREIGN KEY (return_id)    REFERENCES sale_return (return_id) ON DELETE RESTRICT,
