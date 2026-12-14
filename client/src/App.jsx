@@ -43,7 +43,7 @@ export default function App() {
   return (
     <Layout>
       <Routes>
-        <Route path="/" element={<Navigate to="/products" replace />} />
+        <Route path="/" element={<Navigate to="/landing.html" replace />} />
         <Route path="/products" element={<ProductList />} />
         <Route path="/products/new" element={<ProductForm mode="create" />} />
         <Route path="/products/:id" element={<ProductDetail />} />
