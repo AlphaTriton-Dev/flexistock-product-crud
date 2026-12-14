@@ -8,8 +8,8 @@ This submission implements full CRUD for the **`product`** table (major table) w
 
 ## Live URLs
 
-- **Web app (Vercel):** _TODO: paste deployed client URL here_
-- **API (Vercel):** _TODO: paste deployed server URL here_
+- **Web app (Vercel):** https://flexistock-product-crud-2iw3.vercel.app
+- **API (Vercel):** https://flexistock-product-crud.vercel.app
 
 ## Team
 
