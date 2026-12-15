@@ -177,10 +177,3 @@ App runs on `http://localhost:5173`.
 **Mobile view (360px)**
 ![Mobile View](docs/screenshots/03-mobile.png)
 
-## Individual Reflection (each member submits separately)
-
-Each member submits a 200-300 word reflection in Google Classroom covering:
-- what you built
-- the hardest bug and how you fixed it
-- what you would do differently
-- percent contribution for each member
