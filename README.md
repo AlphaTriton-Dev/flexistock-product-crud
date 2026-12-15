@@ -13,10 +13,9 @@ This submission implements full CRUD for the **`product`** table (major table) w
 
 ## Team
 
-| Member | Role |
-|---|---|
-| Lanz P. Enciso | Backend (Express API, database schema, Supabase setup, deployment) |
-| John Ian B. Dolor | Frontend (React components, UI/UX, styling, testing) |
+| Member            | Role                                                               |
+| Lanz P. Enciso    | Backend (Express API, database schema, Supabase setup, deployment) |
+| John Ian B. Dolor | Frontend (React components, UI/UX, styling, testing)               |
 
 Same group as the Database project.
 
