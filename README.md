@@ -176,5 +176,3 @@ App runs on `http://localhost:5173`.
 
 **Mobile view (360px)**
 ![Mobile View](docs/screenshots/03-mobile.png)
-
-//addition
