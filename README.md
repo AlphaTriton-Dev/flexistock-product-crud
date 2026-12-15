@@ -2,7 +2,6 @@
 
 A full-stack CRUD web app built for the WS1 Final Project, based on our existing **FlexiStock POS** Database project.
 
-This submission implements full CRUD for the **`product`** table (major table) with lookup tables (`category`, `unit`, `tax_rate`) used for dropdowns and readable names.
 
 > Why `product` and not a full POS screen? The final project requires one major table with complete CRUD (list/search/view/add/edit/delete). `product` is the main catalog table of FlexiStock and is the right graded scope. The landing page is included as an extra.
 
@@ -17,7 +16,6 @@ This submission implements full CRUD for the **`product`** table (major table) w
 | Lanz P. Enciso    | Backend (Express API, database schema, Supabase setup, deployment) |
 | John Ian B. Dolor | Frontend (React components, UI/UX, styling, testing)               |
 
-Same group as the Database project.
 
 ## What the App Does
 
