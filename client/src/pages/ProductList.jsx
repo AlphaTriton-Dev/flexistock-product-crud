@@ -85,7 +85,7 @@ export default function ProductList() {
           <p>Manage your catalog. Showing {summary.total} product{summary.total === 1 ? "" : "s"} ({summary.active} active).</p>
         </div>
         <div className="header-actions">
-          <Link className="btn btn-primary" to="/products/new">+ Add Product</Link>
+          <Link className="btn btn-primary" to="/products/new">Add Product</Link>
         </div>
       </div>
 
